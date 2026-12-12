@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillCheck PRO EDITION — Assessment &amp; Result Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+    <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+
+    <div class="shell">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="brand">
+                <svg class="brand-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span class="brand-name">SkillCheck</span>
+                <span class="brand-badge">PRO EDITION</span>
+            </div>
+
+            <div class="topbar-right">
+                <div id="server-pill" class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>Java REST Engine :8080</span>
+                </div>
+                <div id="timer-badge" class="timer-pill" role="timer" aria-live="polite">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="13" r="8"></circle>
+                        <path d="M12 9v4l2.5 2.5"></path>
+                        <path d="M9.5 2h5"></path>
+                    </svg>
+                    <span id="time-left">02:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW 1: SPLIT START SCREEN -->
+        <main id="start-screen" class="split-grid active">
+            <!-- Left Panel: Assessment Specs -->
+            <section class="panel panel-info">
+                <div class="kicker">CORE COMPUTER SCIENCE &bull; LIVE EVALUATION</div>
+                <h1>ONLINE QUIZ & Instant RESULT</h1>
+                <p class="lead">
+                    Validate your command over Data Structures, Algorithms, Java OOP, HTTP protocols, and SQL queries in a timed environment backed by a Java REST server.
+                </p>
+
+                <div class="bento-stats">
+                    <div class="bento-tile">
+                        <span class="tile-label">Questions</span>
+                        <span class="tile-value">05 <span class="tile-unit">MCQs</span></span>
+                        <span class="tile-sub">Single-choice</span>
+                    </div>
+                    <div class="bento-tile">
+                        <span class="tile-label">Pass Criteria</span>
+                        <span class="tile-value accent-cyan">60.0%</span>
+                        <span class="tile-sub">Min. 3 correct</span>
+                    </div>
+                    <div class="bento-tile">
+                        <span class="tile-label">Time Window</span>
+                        <span class="tile-value accent-violet">02:00</span>
+                        <span class="tile-sub">Auto-submits</span>
+                    </div>
+                </div>
+
+                <div class="checklist-box">
+                    <div class="checklist-title">Assessment Guidelines</div>
+                    <ul>
+                        <li>Navigate freely between questions using the live question palette.</li>
+                        <li>Answers are evaluated server-side upon submission for tamper-proof scoring.</li>
+                        <li>A complete question-by-question diagnostic report unlocks immediately after.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Right Panel: Candidate Entry -->
+            <section class="panel panel-auth">
+                <div class="auth-header">
+                    <span class="step-tag">STEP 01 / CANDIDATE CHECK-IN</span>
+                    <h2>Begin Your Session</h2>
+                    <p>Enter your full name to initialize your scorecard and start the timer.</p>
+                </div>
+
+                <div class="form-field">
+                    <label for="student-name">Full Name</label>
+                    <div class="input-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21a8 8 0 0 0-16 0"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <input type="text" id="student-name" placeholder="e.g., Souvik Dutta" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="session-meta">
+                    <div class="meta-row">
+                        <span>Evaluation Mode:</span>
+                        <strong>Proctored Timer</strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Scoring Engine:</span>
+                        <strong>Java HttpServer API</strong>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary btn-block">
+                    <span>Launch Assessment</span>
+                    <span class="arrow">&rarr;</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- VIEW 2: SPLIT QUIZ WORKSPACE -->
+        <main id="quiz-screen" class="quiz-layout hidden">
+            <aside class="panel sidebar-panel">
+                <div class="candidate-card">
+                    <div class="avatar" id="candidate-avatar">SD</div>
+                    <div>
+                        <div class="cand-label">CANDIDATE</div>
+                        <div class="cand-name" id="student-display">Student</div>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-header">
+                        <span>Question Palette</span>
+                        <span id="answered-count">0/5 Answered</span>
+                    </div>
+                    <div id="question-palette" class="palette-grid"></div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><span class="dot dot-current"></span> Current</div>
+                    <div class="legend-item"><span class="dot dot-answered"></span> Answered</div>
+                    <div class="legend-item"><span class="dot dot-pending"></span> Unvisited</div>
+                </div>
+            </aside>
+
+            <section class="panel question-panel">
+                <div class="q-top">
+                    <span id="question-counter" class="q-badge">QUESTION 01 OF 05</span>
+                    <span id="progress-percent" class="q-percent">20% Complete</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+
+                <h2 id="question-text" class="question-heading">Loading question...</h2>
+
+                <div id="options-container" class="options-stack"></div>
+
+                <div class="workspace-footer">
+                    <button id="prev-btn" class="btn btn-ghost" disabled>&larr; Previous</button>
+                    <div class="action-cluster">
+                        <button id="next-btn" class="btn btn-primary">Next Question &rarr;</button>
+                        <button id="submit-btn" class="btn btn-success hidden">Submit Final Answers &#10003;</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- VIEW 3: EXECUTIVE SCORECARD -->
+        <main id="result-screen" class="result-layout hidden">
+            <section class="panel result-hero">
+                <div class="hero-left">
+                    <div id="status-badge" class="verdict-pill pass">PASSED</div>
+                    <h1 id="result-greeting">Assessment Complete</h1>
+                    <p id="result-subtitle" class="lead">Official performance summary generated by SkillCheck Engine.</p>
+
+                    <div class="kpi-row">
+                        <div class="kpi-box">
+                            <span class="kpi-label">Raw Score</span>
+                            <strong id="score-fraction" class="kpi-val">0 / 5</strong>
+                        </div>
+                        <div class="kpi-box">
+                            <span class="kpi-label">Status</span>
+                            <strong id="pass-fail-text" class="kpi-val">Passed</strong>
+                        </div>
+                        <div class="kpi-box">
+                            <span class="kpi-label">Benchmark</span>
+                            <strong class="kpi-val">60.0%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="gauge-wrap">
+                        <svg class="gauge-svg" viewBox="0 0 140 140">
+                            <circle class="gauge-bg" cx="70" cy="70" r="58"></circle>
+                            <circle id="gauge-ring" class="gauge-progress" cx="70" cy="70" r="58"></circle>
+                        </svg>
+                        <div class="gauge-center">
+                            <span id="score-percentage">0%</span>
+                            <small>ACCURACY</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel review-panel">
+                <div class="review-head">
+                    <div>
+                        <h3>Question-by-Question Diagnostics</h3>
+                        <p>Compare your selected options against the verified answer key.</p>
+                    </div>
+                    <button id="restart-btn" class="btn btn-primary">Retake Assessment &#8635;</button>
+                </div>
+
+                <div id="review-container" class="diagnostics-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
