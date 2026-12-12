@@ -1,6 +1,7 @@
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.Headers; 
 
 import java.io.*;
 import java.net.InetSocketAddress;
@@ -32,7 +33,8 @@ public class QuizServer {
     public static void main(String[] args) throws IOException {
         loadQuestions();
 
-        int port = 8080;
+        String envPort = System.getenv("PORT");
+int port = (envPort != null) ? Integer.parseInt(envPort) : 8080;
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         // API Endpoints
@@ -112,6 +114,16 @@ public class QuizServer {
     static class SubmitHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
+Headers headers = exchange.getResponseHeaders();
+headers.set("Access-Control-Allow-Origin", "*");
+headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+headers.set("Access-Control-Allow-Headers", "Content-Type");
+
+if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+    exchange.sendResponseHeaders(204, -1);
+    exchange.close();
+    return;
+}
             if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
                 exchange.sendResponseHeaders(405, -1);
                 return;
