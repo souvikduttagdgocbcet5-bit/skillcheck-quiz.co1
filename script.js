@@ -1,3 +1,4 @@
+const API_BASE_URL = "https://skillcheck-quiz-co1.onrender.com";
 const FALLBACK_QUESTIONS = [
     {
         id: 1,
@@ -108,7 +109,7 @@ document.getElementById("start-btn").addEventListener("click", async () => {
     studentName = nameInput;
 
     try {
-        const res = await fetch("/api/questions");
+        const res = await fetch(`${API_BASE_URL}/api/questions`)
         if (!res.ok) throw new Error("Failed to fetch questions");
         const serverQuestions = await res.json();
         questions = serverQuestions.map((q, idx) => ({
@@ -267,7 +268,7 @@ async function submitQuiz() {
     };
 
     try {
-        const res = await fetch("/api/submit", {
+        const res = await fetch((`${API_BASE_URL}/api/submit`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
